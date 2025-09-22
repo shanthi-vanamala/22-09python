@@ -1,0 +1,40 @@
+from collections import Counter
+
+def sock_days(socks):
+    counts = Counter(socks)
+    pairs = 0
+    for c in counts.values():
+        pairs += c // 2   # integer division to count pairs
+    return pairs
+
+
+socks = ['red', 'green', 'red', 'purple', 'green', 'black', 'red']
+print("Days with matching socks:", sock_days(socks))
+
+def missing_numbers(num_str):
+    nums = [int(d) for d in num_str]    # convert to list of digits
+    n = max(nums)                        # assume numbers 1..max(nums)
+    missing = [i for i in range(1, n+1) if i not in nums]
+    return missing
+
+
+num_str = "34571"
+print("Missing numbers:", missing_numbers(num_str))
+
+
+def matrix_addition(rows, cols):
+    # Create two matrices using range
+    mat1 = [[i+j for j in range(cols)] for i in range(rows)]
+    mat2 = [[i*2+j for j in range(cols)] for i in range(rows)]
+    
+    # Add matrices
+    result = [[mat1[i][j] + mat2[i][j] for j in range(cols)] for i in range(rows)]
+    return mat1, mat2, result
+
+# Example: 3x3 matrix
+mat1, mat2, sum_mat = matrix_addition(3, 3)
+print("Matrix 1:", mat1)
+print("Matrix 2:", mat2)
+print("Sum:", sum_mat)
+
+
